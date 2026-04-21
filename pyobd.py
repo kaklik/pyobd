@@ -514,52 +514,16 @@ class MyApp(wx.App):
             #sensor_list = []
             misfire_cylinder_supported = True
             first_time=True
+            time_graph_start = None
+            time_graphs_start = None
+            time_8graphs_start = None
             #pimp_counter = 0
             #time_prev = datetime.datetime.now()
             #time_now = datetime.datetime.now()
 
             def init_all_graphs():
-                self.graph_x_vals = np.array([])
-                self.graph_y_vals = np.array([])
-                self.graph_counter = 0
-
-                self.graph_x_vals1 = np.array([])
-                self.graph_y_vals1 = np.array([])
-                self.graph_x_vals2 = np.array([])
-                self.graph_y_vals2 = np.array([])
-                self.graph_x_vals3 = np.array([])
-                self.graph_y_vals3 = np.array([])
-                self.graph_x_vals4 = np.array([])
-                self.graph_y_vals4 = np.array([])
-                self.graph_counter1 = 0
-                self.graph_counter2 = 0
-                self.graph_counter3 = 0
-                self.graph_counter4 = 0
-
-                self.graph_x_vals8_1 = np.array([])
-                self.graph_y_vals8_1 = np.array([])
-                self.graph_x_vals8_2 = np.array([])
-                self.graph_y_vals8_2 = np.array([])
-                self.graph_x_vals8_3 = np.array([])
-                self.graph_y_vals8_3 = np.array([])
-                self.graph_x_vals8_4 = np.array([])
-                self.graph_y_vals8_4 = np.array([])
-                self.graph_x_vals8_5 = np.array([])
-                self.graph_y_vals8_5 = np.array([])
-                self.graph_x_vals8_6 = np.array([])
-                self.graph_y_vals8_6 = np.array([])
-                self.graph_x_vals8_7 = np.array([])
-                self.graph_y_vals8_7 = np.array([])
-                self.graph_x_vals8_8 = np.array([])
-                self.graph_y_vals8_8 = np.array([])
-                self.graph_counter8_1 = 0
-                self.graph_counter8_2 = 0
-                self.graph_counter8_3 = 0
-                self.graph_counter8_4 = 0
-                self.graph_counter8_5 = 0
-                self.graph_counter8_6 = 0
-                self.graph_counter8_7 = 0
-                self.graph_counter8_8 = 0
+                # graph data is NOT reset here — time-based X-axis makes gaps visible naturally
+                pass
 
 
             init_all_graphs()
@@ -593,122 +557,7 @@ class MyApp(wx.App):
 
 
 
-                if curstate != 5 and self.graph_counter != 0:
-                    self.graph_x_vals = np.array([])
-                    self.graph_y_vals = np.array([])
-                    self.graph_counter = 0
-                    self.first_time_graph_plot = True
-                    if self.first_time_graph_plot:
-                        self.unit = 'unit'
-                    if self.current_command == None:
-                        desc = 'None'
-                    else:
-                        desc = self.current_command.desc
-                    wx.PostEvent(self._notify_window,
-                                 GraphEvent(
-                                     [(self.graph_x_vals, self.graph_y_vals, self.unit, desc, self.graph_counter),
-                                      (self.first_time_graph_plot)
-                                      ]))
-                    self.first_time_graph_plot = False
-                    wx.PostEvent(self._notify_window, GraphValueEvent([0, 0, self.current_command.command]))
-                    wx.PostEvent(self._notify_window, GraphValueEvent([0, 1, self.current_command.desc]))
 
-
-
-                if curstate != 6 and self.graph_counter1 != 0:
-                    self.graph_x_vals1 = np.array([])
-                    self.graph_y_vals1 = np.array([])
-                    self.graph_x_vals2 = np.array([])
-                    self.graph_y_vals2 = np.array([])
-                    self.graph_x_vals3 = np.array([])
-                    self.graph_y_vals3 = np.array([])
-                    self.graph_x_vals4 = np.array([])
-                    self.graph_y_vals4 = np.array([])
-                    self.graph_counter1 = 0
-                    self.graph_counter2 = 0
-                    self.graph_counter3 = 0
-                    self.graph_counter4 = 0
-                    self.first_time_graphs_plot = True
-                    wx.PostEvent(self._notify_window, GraphsEvent(
-                        [(self.graph_x_vals1, self.graph_y_vals1, self.unit1, desc1, self.graph_counter1),
-                         (self.graph_x_vals2, self.graph_y_vals2, self.unit2, desc2, self.graph_counter2),
-                         (self.graph_x_vals3, self.graph_y_vals3, self.unit3, desc3, self.graph_counter3),
-                         (self.graph_x_vals4, self.graph_y_vals4, self.unit4, desc4, self.graph_counter4),
-                         (self.first_time_graphs_plot)
-                         ]))
-                    wx.PostEvent(self._notify_window, GraphsValueEvent([0, 0, self.current_command1.command]))
-                    wx.PostEvent(self._notify_window, GraphsValueEvent([0, 1, self.current_command1.desc]))
-
-                    wx.PostEvent(self._notify_window, GraphsValueEvent([1, 0, self.current_command2.command]))
-                    wx.PostEvent(self._notify_window, GraphsValueEvent([1, 1, self.current_command2.desc]))
-
-                    wx.PostEvent(self._notify_window, GraphsValueEvent([2, 0, self.current_command3.command]))
-                    wx.PostEvent(self._notify_window, GraphsValueEvent([2, 1, self.current_command3.desc]))
-
-                    wx.PostEvent(self._notify_window, GraphsValueEvent([3, 0, self.current_command4.command]))
-                    wx.PostEvent(self._notify_window, GraphsValueEvent([3, 1, self.current_command4.desc]))
-
-                if curstate != 7 and self.graph_counter8_1 != 0:
-                    self.graph_x_vals8_1 = np.array([])
-                    self.graph_y_vals8_1 = np.array([])
-                    self.graph_x_vals8_2 = np.array([])
-                    self.graph_y_vals8_2 = np.array([])
-                    self.graph_x_vals8_3 = np.array([])
-                    self.graph_y_vals8_3 = np.array([])
-                    self.graph_x_vals8_4 = np.array([])
-                    self.graph_y_vals8_4 = np.array([])
-                    self.graph_x_vals8_5 = np.array([])
-                    self.graph_y_vals8_5 = np.array([])
-                    self.graph_x_vals8_6 = np.array([])
-                    self.graph_y_vals8_6 = np.array([])
-                    self.graph_x_vals8_7 = np.array([])
-                    self.graph_y_vals8_7 = np.array([])
-                    self.graph_x_vals8_8 = np.array([])
-                    self.graph_y_vals8_8 = np.array([])
-
-                    self.graph_counter8_1 = 0
-                    self.graph_counter8_2 = 0
-                    self.graph_counter8_3 = 0
-                    self.graph_counter8_4 = 0
-                    self.graph_counter8_5 = 0
-                    self.graph_counter8_6 = 0
-                    self.graph_counter8_7 = 0
-                    self.graph_counter8_8 = 0
-                    self.first_time_graphs8_plot = True
-                    wx.PostEvent(self._notify_window, Graphs8Event(
-                        [(self.graph_x_vals8_1, self.graph_y_vals8_1, self.unit8_1, desc8_1, self.graph_counter8_1),
-                         (self.graph_x_vals8_2, self.graph_y_vals8_2, self.unit8_2, desc8_2, self.graph_counter8_2),
-                         (self.graph_x_vals8_3, self.graph_y_vals8_3, self.unit8_3, desc8_3, self.graph_counter8_3),
-                         (self.graph_x_vals8_4, self.graph_y_vals8_4, self.unit8_4, desc8_4, self.graph_counter8_4),
-                         (self.graph_x_vals8_5, self.graph_y_vals8_5, self.unit8_5, desc8_5, self.graph_counter8_5),
-                         (self.graph_x_vals8_6, self.graph_y_vals8_6, self.unit8_6, desc8_6, self.graph_counter8_6),
-                         (self.graph_x_vals8_7, self.graph_y_vals8_7, self.unit8_7, desc8_7, self.graph_counter8_7),
-                         (self.graph_x_vals8_8, self.graph_y_vals8_8, self.unit8_8, desc8_8, self.graph_counter8_8),
-                         (self.first_time_graphs8_plot)
-                         ]))
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([0, 0, self.current_command8_1.command]))
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([0, 1, self.current_command8_1.desc]))
-
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([1, 0, self.current_command8_2.command]))
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([1, 1, self.current_command8_2.desc]))
-
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([2, 0, self.current_command8_3.command]))
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([2, 1, self.current_command8_3.desc]))
-
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([3, 0, self.current_command8_4.command]))
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([3, 1, self.current_command8_4.desc]))
-
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([4, 0, self.current_command8_5.command]))
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([4, 1, self.current_command8_5.desc]))
-
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([5, 0, self.current_command8_6.command]))
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([5, 1, self.current_command8_6.desc]))
-
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([6, 0, self.current_command8_7.command]))
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([6, 1, self.current_command8_7.desc]))
-
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([7, 0, self.current_command8_8.command]))
-                    wx.PostEvent(self._notify_window, Graphs8ValueEvent([7, 1, self.current_command8_8.desc]))
 
                 if curstate == 0:  # show status tab
                     r = self.connection.connection.query(obd.commands.RPM)
@@ -1064,6 +913,7 @@ class MyApp(wx.App):
 
                 elif curstate == 5:  # show Graph tab
                     if first_time_graph:
+                        time_graph_start = time.time()
                         print("First time graph")
                         #wx.PostEvent(self._notify_window, DestroyComboBoxEvent([]))
                         self.graph_x_vals = np.array([])
@@ -1105,9 +955,9 @@ class MyApp(wx.App):
                         wx.PostEvent(self._notify_window, GetSelectionComboBoxGraphEvent([]))
                         while not app.combobox_graph_get_sel_finished:
                             time.sleep(0.01)
-                        curr_selection = app.combobox_selection
+                        curr_selection = app.combobox_selection if app.combobox_selection < len(sensor_descriptions) else -1
 
-                        if sensor_descriptions[curr_selection] == "None":
+                        if curr_selection != -1 and sensor_descriptions[curr_selection] == "None":
                             curr_selection = -1
                         if curr_selection != -1:
                             prev_command = self.current_command
@@ -1129,16 +979,16 @@ class MyApp(wx.App):
                                     reconnect()
                                     continue
 
-                                self.graph_x_vals = np.append(self.graph_x_vals, self.graph_counter)
+                                _tg = time.time() - time_graph_start
+                                self.graph_x_vals = np.append(self.graph_x_vals, _tg)
                                 try:
                                     self.graph_y_vals = np.append(self.graph_y_vals, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals = np.append(self.graph_y_vals, float(0))
-                                if len(self.graph_x_vals) > 450:
-                                    self.graph_x_vals = np.delete(self.graph_x_vals, (0))
-                                    self.graph_y_vals = np.delete(self.graph_y_vals, (0))
-
-                                self.graph_counter = self.graph_counter + 1
+                                _mask_g = self.graph_x_vals >= (_tg - 300)
+                                self.graph_x_vals = self.graph_x_vals[_mask_g]
+                                self.graph_y_vals = self.graph_y_vals[_mask_g]
+                                self.graph_counter = _tg
                                 prev_command = self.current_command
 
 
@@ -1175,6 +1025,7 @@ class MyApp(wx.App):
 
                 elif curstate == 6:  # show 4Graphs tab
                     if first_time_graphs:
+                        time_graphs_start = time.time()
                         print("First time graph")
                         #wx.PostEvent(self._notify_window, DestroyComboBoxEvent([]))
                         self.graph_x_vals1 = np.array([])
@@ -1228,10 +1079,11 @@ class MyApp(wx.App):
                         wx.PostEvent(self._notify_window, GetSelectionComboBoxGraphsEvent([]))
                         while not app.combobox_graphs_get_sel_finished:
                             time.sleep(0.01)
-                        curr_selection1 = app.combobox1_selection
-                        curr_selection2 = app.combobox2_selection
-                        curr_selection3 = app.combobox3_selection
-                        curr_selection4 = app.combobox4_selection
+                        n_desc = len(sensor_descriptions)
+                        curr_selection1 = app.combobox1_selection if app.combobox1_selection < n_desc else -1
+                        curr_selection2 = app.combobox2_selection if app.combobox2_selection < n_desc else -1
+                        curr_selection3 = app.combobox3_selection if app.combobox3_selection < n_desc else -1
+                        curr_selection4 = app.combobox4_selection if app.combobox4_selection < n_desc else -1
                         if sensor_descriptions[curr_selection1] == "None":
                             curr_selection1 = -1
                         if curr_selection1 != -1:
@@ -1281,20 +1133,16 @@ class MyApp(wx.App):
                                 #if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals1 = np.append(self.graph_x_vals1, self.graph_counter1)
+                                _tgs = time.time() - time_graphs_start
+                                self.graph_x_vals1 = np.append(self.graph_x_vals1, _tgs)
                                 try:
                                     self.graph_y_vals1 = np.append(self.graph_y_vals1, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals1 = np.append(self.graph_y_vals1, float(0))
-                                #self.graph_x_vals1.append(self.graph_counter1)
-                                #self.graph_y_vals1.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals1) > 200:
-                                    self.graph_x_vals1 = np.delete(self.graph_x_vals1, (0))
-                                    self.graph_y_vals1 = np.delete(self.graph_y_vals1, (0))
-                                    #self.graph_x_vals1.pop(0)
-                                    #self.graph_y_vals1.pop(0)
-
-                                self.graph_counter1 = self.graph_counter1 + 1
+                                _mask_gs1 = self.graph_x_vals1 >= (_tgs - 300)
+                                self.graph_x_vals1 = self.graph_x_vals1[_mask_gs1]
+                                self.graph_y_vals1 = self.graph_y_vals1[_mask_gs1]
+                                self.graph_counter1 = _tgs
                                 prev_command1 = self.current_command1
                                 self.graph_dirty1 = True
                                 #wx.PostEvent(self._notify_window, GraphEvent(self.current_command1))
@@ -1329,20 +1177,16 @@ class MyApp(wx.App):
                                 #if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals2 = np.append(self.graph_x_vals2, self.graph_counter2)
+                                _tgs = time.time() - time_graphs_start
+                                self.graph_x_vals2 = np.append(self.graph_x_vals2, _tgs)
                                 try:
                                     self.graph_y_vals2 = np.append(self.graph_y_vals2, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals2 = np.append(self.graph_y_vals2, float(0))
-                                #self.graph_x_vals2.append(self.graph_counter2)
-                                #self.graph_y_vals2.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals2) > 200:
-                                    self.graph_x_vals2 = np.delete(self.graph_x_vals2, (0))
-                                    self.graph_y_vals2 = np.delete(self.graph_y_vals2, (0))
-                                    #self.graph_x_vals2.pop(0)
-                                    #self.graph_y_vals2.pop(0)
-
-                                self.graph_counter2 = self.graph_counter2 + 1
+                                _mask_gs2 = self.graph_x_vals2 >= (_tgs - 300)
+                                self.graph_x_vals2 = self.graph_x_vals2[_mask_gs2]
+                                self.graph_y_vals2 = self.graph_y_vals2[_mask_gs2]
+                                self.graph_counter2 = _tgs
                                 prev_command2 = self.current_command2
                                 self.graph_dirty2 = True
                                 #wx.PostEvent(self._notify_window, GraphEvent(self.current_command2))
@@ -1377,20 +1221,16 @@ class MyApp(wx.App):
                                 #if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals3 = np.append(self.graph_x_vals3, self.graph_counter3)
+                                _tgs = time.time() - time_graphs_start
+                                self.graph_x_vals3 = np.append(self.graph_x_vals3, _tgs)
                                 try:
                                     self.graph_y_vals3 = np.append(self.graph_y_vals3, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals3 = np.append(self.graph_y_vals3, float(0))
-                                #self.graph_x_vals3.append(self.graph_counter3)
-                                #self.graph_y_vals3.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals3) > 200:
-                                    self.graph_x_vals3 = np.delete(self.graph_x_vals3, (0))
-                                    self.graph_y_vals3 = np.delete(self.graph_y_vals3, (0))
-                                    #self.graph_x_vals3.pop(0)
-                                    #self.graph_y_vals3.pop(0)
-
-                                self.graph_counter3 = self.graph_counter3 + 1
+                                _mask_gs3 = self.graph_x_vals3 >= (_tgs - 300)
+                                self.graph_x_vals3 = self.graph_x_vals3[_mask_gs3]
+                                self.graph_y_vals3 = self.graph_y_vals3[_mask_gs3]
+                                self.graph_counter3 = _tgs
                                 prev_command3 = self.current_command3
                                 self.graph_dirty3 = True
                                 #wx.PostEvent(self._notify_window, GraphEvent(self.current_command3))
@@ -1425,22 +1265,16 @@ class MyApp(wx.App):
                                 #if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals4 = np.append(self.graph_x_vals4, self.graph_counter4)
-
+                                _tgs = time.time() - time_graphs_start
+                                self.graph_x_vals4 = np.append(self.graph_x_vals4, _tgs)
                                 try:
                                     self.graph_y_vals4 = np.append(self.graph_y_vals4, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals4 = np.append(self.graph_y_vals4, float(0))
-
-                                #self.graph_x_vals4.append(self.graph_counter4)
-                                #self.graph_y_vals4.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals4) > 200:
-                                    self.graph_x_vals4 = np.delete(self.graph_x_vals4, (0))
-                                    self.graph_y_vals4 = np.delete(self.graph_y_vals4, (0))
-                                    #self.graph_x_vals4.pop(0)
-                                    #self.graph_y_vals4.pop(0)
-
-                                self.graph_counter4 = self.graph_counter4 + 1
+                                _mask_gs4 = self.graph_x_vals4 >= (_tgs - 300)
+                                self.graph_x_vals4 = self.graph_x_vals4[_mask_gs4]
+                                self.graph_y_vals4 = self.graph_y_vals4[_mask_gs4]
+                                self.graph_counter4 = _tgs
                                 prev_command4 = self.current_command4
                                 self.graph_dirty4 = True
                                 #wx.PostEvent(self._notify_window, GraphEvent(self.current_command4))
@@ -1489,6 +1323,7 @@ class MyApp(wx.App):
                         #time.sleep(0.2)
                 elif curstate == 7:  # show 8Graphs tab
                     if first_time_8graphs:
+                        time_8graphs_start = time.time()
                         print("First time 8graphs")
                         # wx.PostEvent(self._notify_window, DestroyComboBoxEvent([]))
                         self.graph_x_vals8_1 = np.array([])
@@ -1564,14 +1399,15 @@ class MyApp(wx.App):
                         wx.PostEvent(self._notify_window, GetSelectionComboBoxGraphs8Event([]))
                         while not app.combobox_graphs8_get_sel_finished:
                             time.sleep(0.01)
-                        curr_selection8_1 = app.combobox8_1_selection
-                        curr_selection8_2 = app.combobox8_2_selection
-                        curr_selection8_3 = app.combobox8_3_selection
-                        curr_selection8_4 = app.combobox8_4_selection
-                        curr_selection8_5 = app.combobox8_5_selection
-                        curr_selection8_6 = app.combobox8_6_selection
-                        curr_selection8_7 = app.combobox8_7_selection
-                        curr_selection8_8 = app.combobox8_8_selection
+                        n_desc = len(sensor_descriptions)
+                        curr_selection8_1 = app.combobox8_1_selection if app.combobox8_1_selection < n_desc else -1
+                        curr_selection8_2 = app.combobox8_2_selection if app.combobox8_2_selection < n_desc else -1
+                        curr_selection8_3 = app.combobox8_3_selection if app.combobox8_3_selection < n_desc else -1
+                        curr_selection8_4 = app.combobox8_4_selection if app.combobox8_4_selection < n_desc else -1
+                        curr_selection8_5 = app.combobox8_5_selection if app.combobox8_5_selection < n_desc else -1
+                        curr_selection8_6 = app.combobox8_6_selection if app.combobox8_6_selection < n_desc else -1
+                        curr_selection8_7 = app.combobox8_7_selection if app.combobox8_7_selection < n_desc else -1
+                        curr_selection8_8 = app.combobox8_8_selection if app.combobox8_8_selection < n_desc else -1
                         if sensor_descriptions[curr_selection8_1] == "None":
                             curr_selection8_1 = -1
                         if curr_selection8_1 != -1:
@@ -1654,20 +1490,16 @@ class MyApp(wx.App):
                                 # if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals8_1 = np.append(self.graph_x_vals8_1, self.graph_counter8_1)
+                                _t8 = time.time() - time_8graphs_start
+                                self.graph_x_vals8_1 = np.append(self.graph_x_vals8_1, _t8)
                                 try:
                                     self.graph_y_vals8_1 = np.append(self.graph_y_vals8_1, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals8_1 = np.append(self.graph_y_vals8_1, float(0))
-                                # self.graph_x_vals1.append(self.graph_counter1)
-                                # self.graph_y_vals1.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals8_1) > 200:
-                                    self.graph_x_vals8_1 = np.delete(self.graph_x_vals8_1, (0))
-                                    self.graph_y_vals8_1 = np.delete(self.graph_y_vals8_1, (0))
-                                    # self.graph_x_vals1.pop(0)
-                                    # self.graph_y_vals1.pop(0)
-
-                                self.graph_counter8_1 = self.graph_counter8_1 + 1
+                                _mask8_1 = self.graph_x_vals8_1 >= (_t8 - 300)
+                                self.graph_x_vals8_1 = self.graph_x_vals8_1[_mask8_1]
+                                self.graph_y_vals8_1 = self.graph_y_vals8_1[_mask8_1]
+                                self.graph_counter8_1 = _t8
                                 prev_command8_1 = self.current_command8_1
                                 self.graph_dirty8_1 = True
                                 # wx.PostEvent(self._notify_window, GraphEvent(self.current_command1))
@@ -1703,20 +1535,16 @@ class MyApp(wx.App):
                                 # if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals8_2 = np.append(self.graph_x_vals8_2, self.graph_counter8_2)
+                                _t8 = time.time() - time_8graphs_start
+                                self.graph_x_vals8_2 = np.append(self.graph_x_vals8_2, _t8)
                                 try:
                                     self.graph_y_vals8_2 = np.append(self.graph_y_vals8_2, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals8_2 = np.append(self.graph_y_vals8_2, float(0))
-                                # self.graph_x_vals2.append(self.graph_counter2)
-                                # self.graph_y_vals2.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals8_2) > 200:
-                                    self.graph_x_vals8_2 = np.delete(self.graph_x_vals8_2, (0))
-                                    self.graph_y_vals8_2 = np.delete(self.graph_y_vals8_2, (0))
-                                    # self.graph_x_vals2.pop(0)
-                                    # self.graph_y_vals2.pop(0)
-
-                                self.graph_counter8_2 = self.graph_counter8_2 + 1
+                                _mask8_2 = self.graph_x_vals8_2 >= (_t8 - 300)
+                                self.graph_x_vals8_2 = self.graph_x_vals8_2[_mask8_2]
+                                self.graph_y_vals8_2 = self.graph_y_vals8_2[_mask8_2]
+                                self.graph_counter8_2 = _t8
                                 prev_command8_2 = self.current_command8_2
                                 self.graph_dirty8_2 = True
                                 # wx.PostEvent(self._notify_window, GraphEvent(self.current_command2))
@@ -1752,20 +1580,16 @@ class MyApp(wx.App):
                                 # if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals8_3 = np.append(self.graph_x_vals8_3, self.graph_counter8_3)
+                                _t8 = time.time() - time_8graphs_start
+                                self.graph_x_vals8_3 = np.append(self.graph_x_vals8_3, _t8)
                                 try:
                                     self.graph_y_vals8_3 = np.append(self.graph_y_vals8_3, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals8_3 = np.append(self.graph_y_vals8_3, float(0))
-                                # self.graph_x_vals3.append(self.graph_counter3)
-                                # self.graph_y_vals3.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals8_3) > 200:
-                                    self.graph_x_vals8_3 = np.delete(self.graph_x_vals8_3, (0))
-                                    self.graph_y_vals8_3 = np.delete(self.graph_y_vals8_3, (0))
-                                    # self.graph_x_vals3.pop(0)
-                                    # self.graph_y_vals3.pop(0)
-
-                                self.graph_counter8_3 = self.graph_counter8_3 + 1
+                                _mask8_3 = self.graph_x_vals8_3 >= (_t8 - 300)
+                                self.graph_x_vals8_3 = self.graph_x_vals8_3[_mask8_3]
+                                self.graph_y_vals8_3 = self.graph_y_vals8_3[_mask8_3]
+                                self.graph_counter8_3 = _t8
                                 prev_command8_3 = self.current_command8_3
                                 self.graph_dirty8_3 = True
                                 # wx.PostEvent(self._notify_window, GraphEvent(self.current_command3))
@@ -1801,22 +1625,16 @@ class MyApp(wx.App):
                                 # if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals8_4 = np.append(self.graph_x_vals8_4, self.graph_counter8_4)
-
+                                _t8 = time.time() - time_8graphs_start
+                                self.graph_x_vals8_4 = np.append(self.graph_x_vals8_4, _t8)
                                 try:
                                     self.graph_y_vals8_4 = np.append(self.graph_y_vals8_4, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals8_4 = np.append(self.graph_y_vals8_4, float(0))
-
-                                # self.graph_x_vals4.append(self.graph_counter4)
-                                # self.graph_y_vals4.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals8_4) > 200:
-                                    self.graph_x_vals8_4 = np.delete(self.graph_x_vals8_4, (0))
-                                    self.graph_y_vals8_4 = np.delete(self.graph_y_vals8_4, (0))
-                                    # self.graph_x_vals4.pop(0)
-                                    # self.graph_y_vals4.pop(0)
-
-                                self.graph_counter8_4 = self.graph_counter8_4 + 1
+                                _mask8_4 = self.graph_x_vals8_4 >= (_t8 - 300)
+                                self.graph_x_vals8_4 = self.graph_x_vals8_4[_mask8_4]
+                                self.graph_y_vals8_4 = self.graph_y_vals8_4[_mask8_4]
+                                self.graph_counter8_4 = _t8
                                 prev_command8_4 = self.current_command8_4
                                 self.graph_dirty8_4 = True
                                 # wx.PostEvent(self._notify_window, GraphEvent(self.current_command4))
@@ -1857,20 +1675,16 @@ class MyApp(wx.App):
                                 # if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals8_5 = np.append(self.graph_x_vals8_5, self.graph_counter8_5)
+                                _t8 = time.time() - time_8graphs_start
+                                self.graph_x_vals8_5 = np.append(self.graph_x_vals8_5, _t8)
                                 try:
                                     self.graph_y_vals8_5 = np.append(self.graph_y_vals8_5, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals8_5 = np.append(self.graph_y_vals8_5, float(0))
-                                # self.graph_x_vals1.append(self.graph_counter1)
-                                # self.graph_y_vals1.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals8_5) > 200:
-                                    self.graph_x_vals8_5 = np.delete(self.graph_x_vals8_5, (0))
-                                    self.graph_y_vals8_5 = np.delete(self.graph_y_vals8_5, (0))
-                                    # self.graph_x_vals1.pop(0)
-                                    # self.graph_y_vals1.pop(0)
-
-                                self.graph_counter8_5 = self.graph_counter8_5 + 1
+                                _mask8_5 = self.graph_x_vals8_5 >= (_t8 - 300)
+                                self.graph_x_vals8_5 = self.graph_x_vals8_5[_mask8_5]
+                                self.graph_y_vals8_5 = self.graph_y_vals8_5[_mask8_5]
+                                self.graph_counter8_5 = _t8
                                 prev_command8_5 = self.current_command8_5
                                 self.graph_dirty8_5 = True
                                 # wx.PostEvent(self._notify_window, GraphEvent(self.current_command1))
@@ -1908,20 +1722,16 @@ class MyApp(wx.App):
                                 # if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals8_6 = np.append(self.graph_x_vals8_6, self.graph_counter8_6)
+                                _t8 = time.time() - time_8graphs_start
+                                self.graph_x_vals8_6 = np.append(self.graph_x_vals8_6, _t8)
                                 try:
                                     self.graph_y_vals8_6 = np.append(self.graph_y_vals8_6, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals8_6 = np.append(self.graph_y_vals8_6, float(0))
-                                # self.graph_x_vals2.append(self.graph_counter2)
-                                # self.graph_y_vals2.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals8_6) > 200:
-                                    self.graph_x_vals8_6 = np.delete(self.graph_x_vals8_6, (0))
-                                    self.graph_y_vals8_6 = np.delete(self.graph_y_vals8_6, (0))
-                                    # self.graph_x_vals2.pop(0)
-                                    # self.graph_y_vals2.pop(0)
-
-                                self.graph_counter8_6 = self.graph_counter8_6 + 1
+                                _mask8_6 = self.graph_x_vals8_6 >= (_t8 - 300)
+                                self.graph_x_vals8_6 = self.graph_x_vals8_6[_mask8_6]
+                                self.graph_y_vals8_6 = self.graph_y_vals8_6[_mask8_6]
+                                self.graph_counter8_6 = _t8
                                 prev_command6 = self.current_command8_6
                                 self.graph_dirty8_6 = True
                                 # wx.PostEvent(self._notify_window, GraphEvent(self.current_command2))
@@ -1959,20 +1769,16 @@ class MyApp(wx.App):
                                 # if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals8_7 = np.append(self.graph_x_vals8_7, self.graph_counter8_7)
+                                _t8 = time.time() - time_8graphs_start
+                                self.graph_x_vals8_7 = np.append(self.graph_x_vals8_7, _t8)
                                 try:
                                     self.graph_y_vals8_7 = np.append(self.graph_y_vals8_7, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals8_7 = np.append(self.graph_y_vals8_7, float(0))
-                                # self.graph_x_vals3.append(self.graph_counter3)
-                                # self.graph_y_vals3.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals8_7) > 200:
-                                    self.graph_x_vals8_7 = np.delete(self.graph_x_vals8_7, (0))
-                                    self.graph_y_vals8_7 = np.delete(self.graph_y_vals8_7, (0))
-                                    # self.graph_x_vals3.pop(0)
-                                    # self.graph_y_vals3.pop(0)
-
-                                self.graph_counter8_7 = self.graph_counter8_7 + 1
+                                _mask8_7 = self.graph_x_vals8_7 >= (_t8 - 300)
+                                self.graph_x_vals8_7 = self.graph_x_vals8_7[_mask8_7]
+                                self.graph_y_vals8_7 = self.graph_y_vals8_7[_mask8_7]
+                                self.graph_counter8_7 = _t8
                                 prev_command8_7 = self.current_command8_7
                                 self.graph_dirty8_7 = True
                                 # wx.PostEvent(self._notify_window, GraphEvent(self.current_command3))
@@ -2008,22 +1814,16 @@ class MyApp(wx.App):
                                 # if r.value == None:
                                 #    print("r.value is None!")
                                 #    raise AttributeError
-                                self.graph_x_vals8_8 = np.append(self.graph_x_vals8_8, self.graph_counter8_8)
-
+                                _t8 = time.time() - time_8graphs_start
+                                self.graph_x_vals8_8 = np.append(self.graph_x_vals8_8, _t8)
                                 try:
                                     self.graph_y_vals8_8 = np.append(self.graph_y_vals8_8, float(r.value.magnitude))
                                 except AttributeError:
                                     self.graph_y_vals8_8 = np.append(self.graph_y_vals8_8, float(0))
-
-                                # self.graph_x_vals4.append(self.graph_counter4)
-                                # self.graph_y_vals4.append(float(r.value.magnitude))
-                                if len(self.graph_x_vals8_8) > 200:
-                                    self.graph_x_vals8_8 = np.delete(self.graph_x_vals8_8, (0))
-                                    self.graph_y_vals8_8 = np.delete(self.graph_y_vals8_8, (0))
-                                    # self.graph_x_vals4.pop(0)
-                                    # self.graph_y_vals4.pop(0)
-
-                                self.graph_counter8_8 = self.graph_counter8_8 + 1
+                                _mask8_8 = self.graph_x_vals8_8 >= (_t8 - 300)
+                                self.graph_x_vals8_8 = self.graph_x_vals8_8[_mask8_8]
+                                self.graph_y_vals8_8 = self.graph_y_vals8_8[_mask8_8]
+                                self.graph_counter8_8 = _t8
                                 prev_command8_8 = self.current_command8_8
                                 self.graph_dirty8_8 = True
                                 # wx.PostEvent(self._notify_window, GraphEvent(self.current_command4))
@@ -2985,13 +2785,13 @@ the Free Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  0211
         def animate():
             if not first_time_graph_plot:
                 self.line = wxplot.PolySpline(xy_data, colour = 'blue', width = 1, style=wx.PENSTYLE_SOLID)
-                self.graphics = wxplot.PlotGraphics([self.line], command_desc, 'frame', unit)
+                self.graphics = wxplot.PlotGraphics([self.line], command_desc, 's', unit)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel.Destroy()
                         self.panel = wxplot.PlotCanvas(self.graph_panel, pos=(0, 100))
                         self.panel.SetInitialSize(size=wx.Size(900, 400))
-                self.panel.Draw(self.graphics, xAxis=(graph_counter - 450, graph_counter))
+                self.panel.Draw(self.graphics, xAxis=(graph_counter - 60, graph_counter))
 
         if first_time_graph_plot:
             try:
@@ -3026,40 +2826,40 @@ the Free Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  0211
             if not first_time_graphs_plot:
 
                 self.line1 = wxplot.PolySpline(xy_data1, colour = 'blue', width = 1, style=wx.PENSTYLE_SOLID)
-                self.graphics1 = wxplot.PlotGraphics([self.line1], command_desc1, 'frame', unit1)
+                self.graphics1 = wxplot.PlotGraphics([self.line1], command_desc1, 's', unit1)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel1.Destroy()
                         self.panel1 = wxplot.PlotCanvas(self.graphs_panel, pos=(0, 250))
                         self.panel1.SetInitialSize(size=wx.Size(400, 220))
-                self.panel1.Draw(self.graphics1, xAxis=(graph_counter1 - 200, graph_counter1))
+                self.panel1.Draw(self.graphics1, xAxis=(graph_counter1 - 60, graph_counter1))
 
                 self.line2 = wxplot.PolySpline(xy_data2, colour = 'blue', width = 1, style=wx.PENSTYLE_SOLID)
-                self.graphics2 = wxplot.PlotGraphics([self.line2], command_desc2, 'frame', unit2)
+                self.graphics2 = wxplot.PlotGraphics([self.line2], command_desc2, 's', unit2)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel2.Destroy()
                         self.panel2 = wxplot.PlotCanvas(self.graphs_panel, pos=(0, 480))
                         self.panel2.SetInitialSize(size=wx.Size(400, 220))
-                self.panel2.Draw(self.graphics2, xAxis=(graph_counter2 -200, graph_counter2))
+                self.panel2.Draw(self.graphics2, xAxis=(graph_counter2 - 60, graph_counter2))
 
                 self.line3 = wxplot.PolySpline(xy_data3, colour = 'blue', width = 1, style=wx.PENSTYLE_SOLID)
-                self.graphics3 = wxplot.PlotGraphics([self.line3], command_desc3, 'frame', unit3)
+                self.graphics3 = wxplot.PlotGraphics([self.line3], command_desc3, 's', unit3)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel3.Destroy()
                         self.panel3 = wxplot.PlotCanvas(self.graphs_panel, pos=(410, 250))
                         self.panel3.SetInitialSize(size=wx.Size(400, 220))
-                self.panel3.Draw(self.graphics3, xAxis=(graph_counter3 - 200, graph_counter3))
+                self.panel3.Draw(self.graphics3, xAxis=(graph_counter3 - 60, graph_counter3))
 
                 self.line4 = wxplot.PolySpline(xy_data4, colour = 'blue', width = 1, style=wx.PENSTYLE_SOLID)
-                self.graphics4 = wxplot.PlotGraphics([self.line4], command_desc4, 'frame', unit4)
+                self.graphics4 = wxplot.PlotGraphics([self.line4], command_desc4, 's', unit4)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel4.Destroy()
                         self.panel4 = wxplot.PlotCanvas(self.graphs_panel, pos=(410, 480))
                         self.panel4.SetInitialSize(size=wx.Size(400, 220))
-                self.panel4.Draw(self.graphics4, xAxis=(graph_counter4 - 200, graph_counter4))
+                self.panel4.Draw(self.graphics4, xAxis=(graph_counter4 - 60, graph_counter4))
 
 
         if first_time_graphs_plot:
@@ -3134,76 +2934,76 @@ the Free Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  0211
             if not first_time_graphs8_plot:
 
                 self.line8_1 = wxplot.PolySpline(xy_data8_1, colour = 'blue', width = 1, style=wx.PENSTYLE_SOLID)
-                self.graphics8_1 = wxplot.PlotGraphics([self.line8_1], command_desc8_1, 'frame', unit8_1)
+                self.graphics8_1 = wxplot.PlotGraphics([self.line8_1], command_desc8_1, 's', unit8_1)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel8_1.Destroy()
                         self.panel8_1 = wxplot.PlotCanvas(self.graphs8_panel, pos=(0, 350))
                         self.panel8_1.SetInitialSize(size=wx.Size(400, 220))
-                self.panel8_1.Draw(self.graphics8_1, xAxis=(graph_counter8_1 - 200, graph_counter8_1))
+                self.panel8_1.Draw(self.graphics8_1, xAxis=(graph_counter8_1 - 60, graph_counter8_1))
 
                 self.line8_2 = wxplot.PolySpline(xy_data8_2, colour = 'blue', width = 1, style=wx.PENSTYLE_SOLID)
-                self.graphics8_2 = wxplot.PlotGraphics([self.line8_2], command_desc8_2, 'frame', unit8_2)
+                self.graphics8_2 = wxplot.PlotGraphics([self.line8_2], command_desc8_2, 's', unit8_2)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel8_2.Destroy()
                         self.panel8_2 = wxplot.PlotCanvas(self.graphs8_panel, pos=(0, 580))
                         self.panel8_2.SetInitialSize(size=wx.Size(400, 220))
-                self.panel8_2.Draw(self.graphics8_2, xAxis=(graph_counter8_2 -200, graph_counter8_2))
+                self.panel8_2.Draw(self.graphics8_2, xAxis=(graph_counter8_2 - 60, graph_counter8_2))
 
                 self.line8_3 = wxplot.PolySpline(xy_data8_3, colour = 'blue', width = 1, style=wx.PENSTYLE_SOLID)
-                self.graphics8_3 = wxplot.PlotGraphics([self.line8_3], command_desc8_3, 'frame', unit8_3)
+                self.graphics8_3 = wxplot.PlotGraphics([self.line8_3], command_desc8_3, 's', unit8_3)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel8_3.Destroy()
                         self.panel8_3 = wxplot.PlotCanvas(self.graphs8_panel, pos=(410, 350))
                         self.panel8_3.SetInitialSize(size=wx.Size(400, 220))
-                self.panel8_3.Draw(self.graphics8_3, xAxis=(graph_counter8_3 - 200, graph_counter8_3))
+                self.panel8_3.Draw(self.graphics8_3, xAxis=(graph_counter8_3 - 60, graph_counter8_3))
 
                 self.line8_4 = wxplot.PolySpline(xy_data8_4, colour = 'blue', width = 1, style=wx.PENSTYLE_SOLID)
-                self.graphics8_4 = wxplot.PlotGraphics([self.line8_4], command_desc8_4, 'frame', unit8_4)
+                self.graphics8_4 = wxplot.PlotGraphics([self.line8_4], command_desc8_4, 's', unit8_4)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel8_4.Destroy()
                         self.panel8_4 = wxplot.PlotCanvas(self.graphs8_panel, pos=(410, 580))
                         self.panel8_4.SetInitialSize(size=wx.Size(400, 220))
-                self.panel8_4.Draw(self.graphics8_4, xAxis=(graph_counter8_4 - 200, graph_counter8_4))
+                self.panel8_4.Draw(self.graphics8_4, xAxis=(graph_counter8_4 - 60, graph_counter8_4))
 
                 self.line8_5 = wxplot.PolySpline(xy_data8_5, colour='blue', width=1, style=wx.PENSTYLE_SOLID)
-                self.graphics8_5 = wxplot.PlotGraphics([self.line8_5], command_desc8_5, 'frame', unit8_5)
+                self.graphics8_5 = wxplot.PlotGraphics([self.line8_5], command_desc8_5, 's', unit8_5)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel8_5.Destroy()
                         self.panel8_5 = wxplot.PlotCanvas(self.graphs8_panel, pos=(820, 350))
                         self.panel8_5.SetInitialSize(size=wx.Size(400, 220))
-                self.panel8_5.Draw(self.graphics8_5, xAxis=(graph_counter8_5 - 200, graph_counter8_5))
+                self.panel8_5.Draw(self.graphics8_5, xAxis=(graph_counter8_5 - 60, graph_counter8_5))
 
                 self.line8_6 = wxplot.PolySpline(xy_data8_6, colour='blue', width=1, style=wx.PENSTYLE_SOLID)
-                self.graphics8_6 = wxplot.PlotGraphics([self.line8_6], command_desc8_6, 'frame', unit8_6)
+                self.graphics8_6 = wxplot.PlotGraphics([self.line8_6], command_desc8_6, 's', unit8_6)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel8_6.Destroy()
                         self.panel8_6 = wxplot.PlotCanvas(self.graphs8_panel, pos=(820, 580))
                         self.panel8_6.SetInitialSize(size=wx.Size(400, 220))
-                self.panel8_6.Draw(self.graphics8_6, xAxis=(graph_counter8_6 - 200, graph_counter8_6))
+                self.panel8_6.Draw(self.graphics8_6, xAxis=(graph_counter8_6 - 60, graph_counter8_6))
 
                 self.line8_7 = wxplot.PolySpline(xy_data8_7, colour='blue', width=1, style=wx.PENSTYLE_SOLID)
-                self.graphics8_7 = wxplot.PlotGraphics([self.line8_7], command_desc8_7, 'frame', unit8_7)
+                self.graphics8_7 = wxplot.PlotGraphics([self.line8_7], command_desc8_7, 's', unit8_7)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel8_7.Destroy()
                         self.panel8_7 = wxplot.PlotCanvas(self.graphs8_panel, pos=(1240, 350))
                         self.panel8_7.SetInitialSize(size=wx.Size(400, 220))
-                self.panel8_7.Draw(self.graphics8_7, xAxis=(graph_counter8_7 - 200, graph_counter8_7))
+                self.panel8_7.Draw(self.graphics8_7, xAxis=(graph_counter8_7 - 60, graph_counter8_7))
 
                 self.line8_8 = wxplot.PolySpline(xy_data8_8, colour='blue', width=1, style=wx.PENSTYLE_SOLID)
-                self.graphics8_8 = wxplot.PlotGraphics([self.line8_8], command_desc8_8, 'frame', unit8_8)
+                self.graphics8_8 = wxplot.PlotGraphics([self.line8_8], command_desc8_8, 's', unit8_8)
                 if sys.platform.startswith("linux"):
                     if os.environ.get("DESKTOP_SESSION") == "gnome" or os.environ.get("DESKTOP_SESSION") == "ubuntu":
                         self.panel8_8.Destroy()
                         self.panel8_8 = wxplot.PlotCanvas(self.graphs8_panel, pos=(1240, 580))
                         self.panel8_8.SetInitialSize(size=wx.Size(400, 220))
-                self.panel8_8.Draw(self.graphics8_8, xAxis=(graph_counter8_8 - 200, graph_counter8_8))
+                self.panel8_8.Draw(self.graphics8_8, xAxis=(graph_counter8_8 - 60, graph_counter8_8))
 
 
         if first_time_graphs8_plot:

@@ -192,12 +192,27 @@ class CANProtocol(Protocol):
 
 
             elif len(frames) > 1:
-                print("I AM HERE! DTC multiple frames!")
-                for frame in frames:
-                    print("Frame: " , frame.data)
-                    message.data += frame.data[2:8]
-                #message.data =message.data.rstrip(b'\x00\x00\x00\x00')
-                print ("Message data: ", message.data)
+                # some ECUs answer a GET_DTC request with several single
+                # frames, each one carrying its own mode and DTC_count bytes
+                #
+                # 00 00 07 E8 06 43 01 04 20 00 00
+                # 00 00 07 E8 06 43 01 01 71 00 00
+                #
+                # merge them into one CAN-style DTC message:
+                # 43 02 04 20 01 71
+                if any(f.type != self.FRAME_TYPE_SF for f in frames):
+                    logger.debug("Recieved multiple frames, not all marked as single frame")
+                    return False
+
+                payloads = [f.data[1:1 + f.data_len] for f in frames]
+                if all(len(pl) >= 2 and pl[0] == 0x43 for pl in payloads):
+                    codes = bytearray()
+                    for pl in payloads:
+                        codes += pl[2:2 + pl[1] * 2]
+                    message.data = bytearray([0x43, len(codes) // 2]) + codes
+                else:
+                    for pl in payloads:
+                        message.data += pl
 
 
         else:

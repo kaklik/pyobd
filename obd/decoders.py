@@ -428,13 +428,10 @@ def dtc(messages):
     print("len messages == ",len(messages))
     for message in messages:
         print("len data == ", len(message.data))
-        #  # remove the mode and DTC_count bytes
-        if message.can == False:
-            d += message.data[2:]
-        elif message.can and message.num_frames == 1:
-            d += message.data[2:]  # remove the mode and DTC_count bytes
-        elif message.can and message.num_frames > 1:
-            d += message.data[0:]  # remove the mode and DTC_count bytes
+        # remove the mode and DTC_count bytes
+        # (legacy protocols get a faux DTC_count byte, multi-frame CAN
+        # messages are reassembled to the same 43 NN ... layout)
+        d += message.data[2:]
     print(d)
     print(len(d))
 
